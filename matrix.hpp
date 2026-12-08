@@ -13,6 +13,7 @@ using namespace std;
 		void Read();
 		Matrix operator +(Matrix A);
 		Matrix operator -(Matrix A);
+		Matrix operator *(Matrix A);
  };
 
 #endif

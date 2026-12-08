@@ -39,8 +39,23 @@ Matrix Matrix::operator -(Matrix A)
 			};
 		};}
 	else { cout << "try matrices with the same order" << endl;}
+	return B;	
+};
+Matrix Matrix::operator *(Matrix A)
+{ Matrix B(b, A.d, {{0}} );
+	if ( d == A.b ){
+		for (int i = 0; i < b; i++) {
+			for (int j = 0; j < A.d; j++) { int r = 0;
+				for (int k = 0; k < d; k++) {
+					r = r + Matr[i][k]*A.Matr[k][j];
+				};
+				B.Matr[i][j] = r;
+			};
+		}; }
+	else { cout << "try matrices with valid orders" << endl;}
 	return B;
 };
+	
 
 
 
