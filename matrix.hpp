@@ -7,13 +7,15 @@ using namespace std;
  class Matrix{
 	 int b;
 	 int d;
-	 vector<vector<int>> Matr;
+	 vector<vector<double>> Matr;
 	 public:
-		 Matrix(int r, int c, vector<vector<int>> Mat);
+		 Matrix(int r, int c, vector<vector<double>> Mat);
 		void Read();
 		Matrix operator +(Matrix A);
 		Matrix operator -(Matrix A);
 		Matrix operator *(Matrix A);
+		double Det();
+		Matrix Inverse();
  };
 
 #endif
