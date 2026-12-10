@@ -9,8 +9,8 @@ Matrix::Matrix(int r, int c, vector<vector<double>> Mat) : b(r), d(c), Matr(Mat)
 };
 
 void Matrix::Read()
-{ 	for (int i = 0; i < b; i++) {
-	for (int j = 0; j < d; j++) {
+{ 	for (int i = 0; i < Matr.size(); i++) {
+	for (int j = 0; j < Matr[1].size(); j++) {
 		cout << Matr[i][j] << " ";
 		};
 cout << endl;
@@ -125,6 +125,66 @@ Matrix Matrix::Inverse()
 	  return O; };
   return A;
 };
+
+void Matrix::LU_decompose(Matrix &L, Matrix &U)
+{ if ( b == d ) { Matrix A ( b, d, {{0}}); Matrix B ( b, d, Matr);
+	for (int i = 0; i < b; i++) {
+		for (int j = 0; j < i; j++) {
+		double	r = B.Matr[i][j] / B.Matr[j][j];
+		for (int k = 0; k < d; k++) {
+			B.Matr[i][k] = B.Matr[i][k] - r*B.Matr[j][k];
+		}; A.Matr[i][j] = r; };
+	A.Matr[i][i] = 1;
+	};
+L = L.reindex(b,d); U = U.reindex(b,d);
+for (int i = 0; i < b; i++) {
+	for (int j = 0; j < d; j++) {
+		L.Matr[i][j] = A.Matr[i][j];
+		U.Matr[i][j] = B.Matr[i][j];
+	};};
+		}
+else {cout << "try again with a square matrix" << endl;};
+};
+
+Matrix Matrix::reindex(int m, int n)
+{ Matrix A ( m, n, {{0}});
+	if ( m > 0 && n > 0) {
+if (m > b && n > d){
+	for (int i = 0; i < b; i++) {
+		for (int j = 0; j < d; j++) {
+			A.Matr[i][j] = Matr[i][j];
+		};};}
+else if (m > b && n < d){
+	for (int i = 0; i < b; i++) {
+		for (int j = 0; j < n; j++) {
+			A.Matr[i][j] = Matr[i][j];
+		};};}
+else if (m < b && n > d){
+	for (int i = 0; i < m; i++) {
+		for (int j = 0; j < d; j++) {
+			A.Matr[i][j] = Matr[i][j];
+		};};}
+else if (m < b && n < d){
+	for (int i = 0; i < m; i++) {
+		for (int j = 0; j < n; j++) {
+			A.Matr[i][j] = Matr[i][j];
+		};};};
+return A;}
+	else {cout << "try again with valid indices\n";
+		Matrix B (b,d,Matr);
+		return B;
+	};
+};
+
+
+
+
+
+		 
+
+	
+
+
 	
 
 

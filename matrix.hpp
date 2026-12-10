@@ -16,6 +16,8 @@ using namespace std;
 		Matrix operator *(Matrix A);
 		double Det();
 		Matrix Inverse();
+		void LU_decompose(Matrix &L, Matrix &U);
+		Matrix reindex(int m, int n);
  };
 
 #endif
