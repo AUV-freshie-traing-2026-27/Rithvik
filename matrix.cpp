@@ -100,27 +100,33 @@ Matrix Matrix::Inverse()
 					  }
 					  else { continue;};
 				  };}; // Augmented Matrix Created
-			     	  B.Read();
 	
 	// Gauss Jordan Method
 	for (int i = 0; i < b; i++) {
-		for (int j = 0; j < i; j++) {
+		for (int j = 0; j < i; j++) {double e = B.Matr[i][j];
 			for (int k = 0; k < 2*b; k++) {
-				B.Matr[i][k] = B.Matr[i][k] - B.Matr[i][j]*B.Matr[j][k];
-				if ( k > b-1) { cout << "yo these are touched\n";
-					B.Matr[i][k] = B.Matr[i][k] - B.Matr[i][j]*B.Matr[j][k];
-				       	B.Read();};
+				B.Matr[i][k] = B.Matr[i][k] - e*B.Matr[j][k];
 			};};
+		double e = B.Matr[i][i];
 		for (int j = 0; j < 2*b; j++) {
-			B.Matr[i][j] = B.Matr[i][j] / B.Matr[i][i];
+			B.Matr[i][j] = B.Matr[i][j] / e;
 		};};
-	for (int i = 0; i < b; i++){
-	       for (int j = b-1; j > i; j--){
+	for (int i = b-1; i >= 0; i--){
+	       for (int j = b-1; j > i; j--){double e = B.Matr[i][j];
 		       for (int k = 0; k < 2*d; k++) {
-			       B.Matr[i][k] = B.Matr[i][k] - B.Matr[i][j]*B.Matr[j][k];
+			       B.Matr[i][k] = B.Matr[i][k] - e*B.Matr[j][k];
 		       };};};
-	return B; };
-  return A; };
+	for (int i = 0; i < b; i++) {
+		for (int j = d; j < 2*d; j++) {
+			A.Matr[i][j-d] = B.Matr[i][j];
+		};};}
+  else {cout << "try again with an invertible matrix" << endl;
+	  Matrix O (b, d, {{0}});
+	  return O; };
+  return A;
+};
+	
+
 
 
 	
