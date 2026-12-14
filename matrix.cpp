@@ -1,11 +1,9 @@
 
 #include "matrix.hpp"
 Matrix::Matrix(int r, int c, vector<vector<double>> Mat) : b(r), d(c), Matr(Mat)
-{	
-	Matr.resize(b);
-	for ( int i = 0; i < b; i++ ) {
-		Matr[i].resize(c);
-	};
+{ Matr.resize(b);
+	for (int i=0; i<b; i++){
+		Matr[i].resize(d);};
 };
 
 void Matrix::Read()
@@ -175,6 +173,46 @@ return A;}
 		return B;
 	};
 };
+
+Matrix Matrix::solve()
+{ //DeAugmentation
+ Matrix A (b,d-1,{{0}}); Matrix B (b,1,{{0}});
+ if (b == d-1) {
+	 for (int i=0; i < b; i++){
+		 for (int j = 0; j<b; j++){
+			  A.Matr[i][j] = Matr[i][j];}
+		  B.Matr[i][0] = Matr[i][d-1];};
+ 
+	 Matrix L (b,d-1,{{0}}); Matrix U (b,d-1,{{0}});
+	 A.LU_decompose(L,U);
+	 
+	 //Make the Z and solve Z
+Matrix Z (b,1,{{0}});
+for (int i = 0; i<b; i++) { Z.Matr[i][0] = B.Matr[i][0];
+	for (int j = 0; j<i; j++) {
+		Z.Matr[i][0] = Z.Matr[i][0] - L.Matr[i][j]*Z.Matr[j][0];
+	};};
+	//Make X and solve X
+	
+Matrix X (b,1,{{0}});
+for (int i = 0; i<b; i++) {
+	for (int j = 0; j<i; j++) {
+		X.Matr[b-i-1][0] = X.Matr[b-i-1][0] - U.Matr[b-i-1][b-j-1]*X.Matr[b-j-1][0];
+	};
+       	X.Matr[b-i-1][0] = X.Matr[b-i-1][0] + Z.Matr[b-i-1][0];
+	X.Matr[b-i-1][0] = X.Matr[b-i-1][0] / U.Matr[b-i-1][b-i-1];
+};
+return X; }
+else { cout << "try again with a set of valid solvable equations\n";
+	return B;};
+};
+
+
+
+
+	 
+
+
 
 
 

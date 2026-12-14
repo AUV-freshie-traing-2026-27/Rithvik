@@ -18,6 +18,7 @@ using namespace std;
 		Matrix Inverse();
 		void LU_decompose(Matrix &L, Matrix &U);
 		Matrix reindex(int m, int n);
+		Matrix solve();
  };
 
 #endif
